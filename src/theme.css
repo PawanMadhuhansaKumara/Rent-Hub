@@ -339,11 +339,20 @@ input::placeholder, textarea::placeholder {
 }
 
 /* Navbar Brand Logo */
-.navbar-logo,
-[data-theme="dark"] .navbar-logo {
+.navbar-logo {
   background: transparent !important;
   background-color: transparent !important;
   box-shadow: none !important;
+}
+
+[data-theme="dark"] .navbar-logo {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  padding: 4px 12px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
 }
 
 /* Navbar Action Icons in Dark Mode: Crisp white with glass-morphism borders */

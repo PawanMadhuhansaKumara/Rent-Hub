@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { CheckCircle2, ArrowLeft, MessageSquare } from "lucide-react";
 import "../responsive.css";
-import logo from "../assets/logoLight.png";
+import logo from "../assets/logo.png";
 
 export default function ForgotPW({ user }) {
   const navigate = useNavigate();
@@ -26,7 +26,7 @@ export default function ForgotPW({ user }) {
       } catch {
         return null;
       }
-    })()
+    })(),
   );
 
   React.useEffect(() => {
@@ -64,11 +64,14 @@ export default function ForgotPW({ user }) {
 
     setLoading(true);
     try {
-      const response = await fetch("https://rent-hub-ashen.vercel.app/api/forgot-password/send-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone_no: phoneNo.trim() }),
-      });
+      const response = await fetch(
+        "https://rent-hub-ashen.vercel.app/api/forgot-password/send-otp",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone_no: phoneNo.trim() }),
+        },
+      );
 
       const data = await response.json();
 
@@ -108,15 +111,18 @@ export default function ForgotPW({ user }) {
 
     setLoading(true);
     try {
-      const response = await fetch("https://rent-hub-ashen.vercel.app/api/forgot-password/reset-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          phone_no: phoneNo.trim(),
-          otp_code: otpCode.trim(),
-          new_password: newPassword,
-        }),
-      });
+      const response = await fetch(
+        "https://rent-hub-ashen.vercel.app/api/forgot-password/reset-password",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone_no: phoneNo.trim(),
+            otp_code: otpCode.trim(),
+            new_password: newPassword,
+          }),
+        },
+      );
 
       const data = await response.json();
 
@@ -136,25 +142,35 @@ export default function ForgotPW({ user }) {
   return (
     <div className="login-container" style={styles.container}>
       <div className="login-wrapper" style={styles.wrapper}>
-        
         {/* Left Side: Welcome Text + Rent Hub Logo */}
         <div className="login-logo-container" style={styles.logoContainer}>
           <div className="login-welcome-box" style={styles.welcomeBox}>
             <h2 style={styles.leftTitle}>Forgot Password?</h2>
             <p style={styles.leftSubtitle}>
-              Don't worry! Enter your registered phone number, and we'll send a verification SMS code to reset your password.
+              Don't worry! Enter your registered phone number, and we'll send a
+              verification SMS code to reset your password.
             </p>
           </div>
-          <img src={logo} alt="Rent Hub" className="login-logo-img" style={styles.logoImg} />
+          <img
+            src={logo}
+            alt="Rent Hub"
+            className="login-logo-img"
+            style={styles.logoImg}
+          />
         </div>
 
         {/* Right Side: ForgotPW Card */}
         <div className="login-card" style={styles.card}>
-          
           {/* STEP 1: ENTER PHONE NUMBER */}
           {step === 1 && (
             <>
-              <div style={{ display: "flex", alignItems: "center", marginBottom: "16px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  marginBottom: "16px",
+                }}
+              >
                 <button
                   type="button"
                   onClick={handleBack}
@@ -188,7 +204,11 @@ export default function ForgotPW({ user }) {
                   />
                 </div>
 
-                <button type="submit" disabled={loading} style={styles.actionBtn}>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  style={styles.actionBtn}
+                >
                   {loading ? "Sending Code..." : "Send SMS Code"}
                 </button>
               </form>
@@ -205,15 +225,27 @@ export default function ForgotPW({ user }) {
           {/* STEP 2: ENTER OTP & NEW PASSWORD */}
           {step === 2 && (
             <>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  marginBottom: "6px",
+                }}
+              >
                 <MessageSquare size={20} color="var(--badge-blue-text)" />
-                <h3 style={{ ...styles.cardTitle, margin: 0 }}>Verify SMS Code</h3>
+                <h3 style={{ ...styles.cardTitle, margin: 0 }}>
+                  Verify SMS Code
+                </h3>
               </div>
               <p style={styles.cardSubtitle}>
-                We sent a 6-digit verification code to <strong>{phoneNo}</strong>.
+                We sent a 6-digit verification code to{" "}
+                <strong>{phoneNo}</strong>.
               </p>
 
-              {successMsg && <div style={styles.successAlert}>{successMsg}</div>}
+              {successMsg && (
+                <div style={styles.successAlert}>{successMsg}</div>
+              )}
               {errorMsg && <div style={styles.errorAlert}>{errorMsg}</div>}
 
               <form onSubmit={handleResetPassword} style={styles.form}>
@@ -224,9 +256,17 @@ export default function ForgotPW({ user }) {
                     maxLength={6}
                     placeholder="123456"
                     value={otpCode}
-                    onChange={(e) => setOtpCode(e.target.value.replace(/[^0-9]/g, ""))}
+                    onChange={(e) =>
+                      setOtpCode(e.target.value.replace(/[^0-9]/g, ""))
+                    }
                     required
-                    style={{ ...styles.input, textAlign: "center", fontSize: "18px", letterSpacing: "4px", fontWeight: "bold" }}
+                    style={{
+                      ...styles.input,
+                      textAlign: "center",
+                      fontSize: "18px",
+                      letterSpacing: "4px",
+                      fontWeight: "bold",
+                    }}
                     autoFocus
                   />
                 </div>
@@ -255,18 +295,33 @@ export default function ForgotPW({ user }) {
                   />
                 </div>
 
-                <button type="submit" disabled={loading} style={styles.actionBtn}>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  style={styles.actionBtn}
+                >
                   {loading ? "Updating..." : "Reset Password"}
                 </button>
               </form>
 
-              <div style={{ display: "flex", justifyContent: "space-between", marginTop: "24px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginTop: "24px",
+                }}
+              >
                 <button
                   type="button"
-                  onClick={() => { setStep(1); setErrorMsg(""); setSuccessMsg(""); }}
+                  onClick={() => {
+                    setStep(1);
+                    setErrorMsg("");
+                    setSuccessMsg("");
+                  }}
                   style={styles.backBtn}
                 >
-                  <ArrowLeft size={15} style={{ marginRight: "4px" }} /> Change Number
+                  <ArrowLeft size={15} style={{ marginRight: "4px" }} /> Change
+                  Number
                 </button>
 
                 <button
@@ -284,12 +339,23 @@ export default function ForgotPW({ user }) {
           {/* STEP 3: SUCCESS STATE */}
           {step === 3 && (
             <div style={{ textAlign: "center", padding: "10px 0" }}>
-              <CheckCircle2 size={58} color="var(--primary)" style={{ marginBottom: "16px" }} />
-              <h3 style={{ ...styles.cardTitle, color: "var(--primary)", marginBottom: "8px" }}>
+              <CheckCircle2
+                size={58}
+                color="var(--primary)"
+                style={{ marginBottom: "16px" }}
+              />
+              <h3
+                style={{
+                  ...styles.cardTitle,
+                  color: "var(--primary)",
+                  marginBottom: "8px",
+                }}
+              >
                 Password Reset Successful!
               </h3>
               <p style={{ ...styles.cardSubtitle, marginBottom: "28px" }}>
-                Your account password has been updated. You can now log in using your new password.
+                Your account password has been updated. You can now log in using
+                your new password.
               </p>
 
               <button
@@ -301,7 +367,6 @@ export default function ForgotPW({ user }) {
               </button>
             </div>
           )}
-
         </div>
       </div>
     </div>
@@ -351,7 +416,6 @@ const styles = {
     width: "500px",
     maxWidth: "100%",
     objectFit: "contain",
-    filter: "drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.45)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08))",
   },
 
   card: {
@@ -484,4 +548,3 @@ const styles = {
     marginLeft: "4px",
   },
 };
-
