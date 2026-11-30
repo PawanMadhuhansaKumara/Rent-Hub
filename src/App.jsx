@@ -23,6 +23,7 @@ import HelpCenter from "./pages/helpCenter";
 import "./pages/helpCenter.css";
 import BuyerLocationTest from "./BuyerLocationTest";
 import NotificationToastManager from "./components/NotificationToastManager";
+import HelpIcon from "./components/HelpIcon";
 
 function RentsRedirect() {
   const location = useLocation();
@@ -259,6 +260,7 @@ export default function App() {
 
         {/* Show Bottom Navigation only when user is logged in */}
         {user && <BottomNav user={user} />}
+        <HelpIcon hasBottomNav={Boolean(user)} />
       </div>
     </Router>
   );

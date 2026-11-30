@@ -341,7 +341,7 @@ const styles = {
     width: "100%",
     padding: "12px",
     backgroundColor: "var(--primary)",
-    color: "var(--text-main)",
+    color: "var(--text-inverse)",
     border: "1px solid var(--border-focus)",
     borderRadius: "12px",
     fontSize: "15px",

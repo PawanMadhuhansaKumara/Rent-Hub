@@ -605,7 +605,7 @@ const styles = {
   submitBtn: {
     padding: "12px 20px",
     backgroundColor: "var(--primary)",
-    color: "var(--text-main)",
+    color: "var(--text-inverse)",
     border: "1px solid var(--border-focus)",
     borderRadius: "12px",
     fontSize: "14px",

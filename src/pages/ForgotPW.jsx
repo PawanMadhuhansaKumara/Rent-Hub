@@ -439,7 +439,7 @@ const styles = {
     width: "100%",
     padding: "14px",
     backgroundColor: "var(--primary)",
-    color: "var(--text-main)",
+    color: "var(--text-inverse)",
     border: "1px solid var(--border-focus)",
     borderRadius: "14px",
     fontSize: "16px",
