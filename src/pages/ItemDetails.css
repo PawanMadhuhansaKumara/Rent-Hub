@@ -471,7 +471,7 @@
   padding: 6px 12px;
   border: 1px solid var(--primary-border);
   border-radius: 9px;
-  background: var(--badge-blue-bg);
+  background: var(--primary-light);
   color: var(--primary);
   font-size: 13px;
   font-weight: 700;
@@ -494,8 +494,8 @@
 }
 
 .chat-seller-button:hover {
-  background: var(--border-strong);
-  color: var(--primary);
+  background: var(--primary);
+  color: var(--text-inverse);
   transform: translateY(-1px);
 }
 

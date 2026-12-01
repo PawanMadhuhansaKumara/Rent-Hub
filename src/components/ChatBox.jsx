@@ -401,6 +401,23 @@ export default function ChatBox({
         .chat-confirm-delete-btn:hover {
           background-color: var(--badge-red-text) !important;
         }
+        .chatbox-messages {
+          scrollbar-width: thin;
+          scrollbar-color: var(--primary) transparent;
+        }
+        .chatbox-messages::-webkit-scrollbar {
+          width: 6px;
+        }
+        .chatbox-messages::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .chatbox-messages::-webkit-scrollbar-thumb {
+          background: var(--primary);
+          border-radius: 4px;
+        }
+        .chatbox-messages::-webkit-scrollbar-thumb:hover {
+          background: var(--primary-hover);
+        }
         @media (max-width: 640px) {
           .chatbox-overlay {
             padding: 8px 8px 75px 8px !important;
@@ -534,7 +551,7 @@ export default function ChatBox({
         </div>
 
         {/* MESSAGES BODY */}
-        <div style={styles.messagesContainer}>
+        <div className="chatbox-messages" style={styles.messagesContainer}>
           {loading ? (
             <div style={styles.emptyNotice}>{t("chat.loadingConversation") || "Loading conversation..."}</div>
           ) : error ? (
@@ -603,7 +620,14 @@ export default function ChatBox({
                       ...(isMe ? styles.myBubble : styles.otherBubble),
                     }}
                   >
-                    <p style={styles.messageText}>{msg.message_text}</p>
+                    <p
+                      style={{
+                        ...styles.messageText,
+                        color: isMe ? "var(--text-inverse)" : "var(--text-main)",
+                      }}
+                    >
+                      {msg.message_text}
+                    </p>
                     <div style={styles.messageMeta}>
                       <span style={isMe ? styles.myMetaTime : styles.otherMetaTime}>
                         {formatTime(msg.created_at)}
@@ -611,9 +635,9 @@ export default function ChatBox({
                       {isMe && (
                         <span style={{ marginLeft: "4px" }}>
                           {msg.is_read ? (
-                            <CheckCheck size={14} color="var(--badge-blue-text)" />
+                            <CheckCheck size={14} color="#bbf7d0" />
                           ) : (
-                            <Check size={14} color="var(--badge-blue-border)" />
+                            <Check size={14} color="rgba(255, 255, 255, 0.75)" />
                           )}
                         </span>
                       )}
@@ -779,7 +803,7 @@ const styles = {
     width: "40px",
     height: "40px",
     borderRadius: "50%",
-    backgroundColor: "var(--badge-blue-text)",
+    backgroundColor: "var(--primary)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -892,7 +916,7 @@ const styles = {
     boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
   },
   myBubble: {
-    backgroundColor: "var(--badge-blue-text)",
+    backgroundColor: "var(--primary)",
     color: "var(--text-inverse)",
     borderBottomRightRadius: "4px",
   },
@@ -916,7 +940,7 @@ const styles = {
   },
   myMetaTime: {
     fontSize: "10px",
-    color: "var(--badge-blue-bg)",
+    color: "rgba(255, 255, 255, 0.85)",
   },
   otherMetaTime: {
     fontSize: "10px",
@@ -942,7 +966,7 @@ const styles = {
     boxShadow: "inset 0 1px 2px rgba(0,0,0,0.04)",
   },
   sendBtn: {
-    backgroundColor: "var(--badge-blue-text)",
+    backgroundColor: "var(--primary)",
     border: "none",
     borderRadius: "50%",
     width: "42px",

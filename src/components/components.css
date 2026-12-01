@@ -573,6 +573,61 @@
     height: 32px;
   }
 }
+
+/* Floating Help Center Button (Bottom-Right) */
+.help-floating-container {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 950;
+}
+
+.help-floating-container.with-bottom-nav {
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+
+.help-floating-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: var(--primary);
+  color: var(--text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.35), 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.help-floating-button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 22px rgba(21, 128, 61, 0.45), 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.help-floating-button:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 700px) {
+  .help-floating-container {
+    right: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .help-floating-container.with-bottom-nav {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .help-floating-button {
+    width: 44px;
+    height: 44px;
+  }
+}
 /*add to Cart button*/
 
 .add-to-rent-cart-button {

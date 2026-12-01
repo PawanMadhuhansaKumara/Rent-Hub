@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Phone, Lock, CheckCircle2, ArrowLeft } from "lucide-react";
 import "../responsive.css";
-import logo from "../assets/logoLight.png";
+import logo from "../assets/logo.png";
 
 export default function Login({ onLoginSuccess, user }) {
   const navigate = useNavigate();
@@ -27,7 +27,7 @@ export default function Login({ onLoginSuccess, user }) {
       } catch {
         return null;
       }
-    })()
+    })(),
   );
 
   React.useEffect(() => {
@@ -53,14 +53,17 @@ export default function Login({ onLoginSuccess, user }) {
     setLoading(true);
 
     try {
-      const response = await fetch("https://rent-hub-ashen.vercel.app/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          phone_no: phoneNo,
-          password,
-        }),
-      });
+      const response = await fetch(
+        "https://rent-hub-ashen.vercel.app/api/login",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone_no: phoneNo,
+            password,
+          }),
+        },
+      );
 
       const data = await response.json();
 
@@ -85,7 +88,9 @@ export default function Login({ onLoginSuccess, user }) {
       }
     } catch (err) {
       console.error("Login Fetch Error:", err);
-      setErrorMsg(t("login.serverError") || "Server connection error occurred.");
+      setErrorMsg(
+        t("login.serverError") || "Server connection error occurred.",
+      );
     } finally {
       setLoading(false);
     }
@@ -94,18 +99,33 @@ export default function Login({ onLoginSuccess, user }) {
   return (
     <div className="login-container" style={styles.container}>
       <div className="login-wrapper" style={styles.wrapper}>
-
         {/* Left Side: Welcome Text + Rent Hub Logo */}
         <div className="login-logo-container" style={styles.logoContainer}>
           <div style={styles.brandBadge}>
             <CheckCircle2 size={18} color="var(--primary)" />
-            <span style={{ color: "var(--primary)", fontWeight: "bold", fontSize: "13px" }}>RentHub Community</span>
+            <span
+              style={{
+                color: "var(--primary)",
+                fontWeight: "bold",
+                fontSize: "13px",
+              }}
+            >
+              RentHub Community
+            </span>
           </div>
           <div className="login-welcome-box" style={styles.welcomeBox}>
             <h2 style={styles.title}>{t("login.title") || "Welcome Back!"}</h2>
-            <p style={styles.subtitle}>{t("login.subtitle") || "Rent smarter, live better. Access your account below."}</p>
+            <p style={styles.subtitle}>
+              {t("login.subtitle") ||
+                "Rent smarter, live better. Access your account below."}
+            </p>
           </div>
-          <img src={logo} alt="Rent Hub" className="login-logo-img" style={styles.logoImg} />
+          <img
+            src={logo}
+            alt="Rent Hub"
+            className="login-logo-img"
+            style={styles.logoImg}
+          />
         </div>
 
         {/* Right Side: Login Form Card */}
@@ -122,7 +142,15 @@ export default function Login({ onLoginSuccess, user }) {
             </button>
             <div style={styles.brandBadge}>
               <CheckCircle2 size={16} color="var(--primary)" />
-              <span style={{ color: "var(--primary)", fontWeight: "bold", fontSize: "12px" }}>RentHub Access</span>
+              <span
+                style={{
+                  color: "var(--primary)",
+                  fontWeight: "bold",
+                  fontSize: "12px",
+                }}
+              >
+                RentHub Access
+              </span>
             </div>
           </div>
 
@@ -130,9 +158,15 @@ export default function Login({ onLoginSuccess, user }) {
 
           <form onSubmit={handleLogin} style={styles.form}>
             <div style={styles.inputGroup}>
-              <label style={styles.label}>{t("login.phoneNumber") || "Phone Number"}</label>
+              <label style={styles.label}>
+                {t("login.phoneNumber") || "Phone Number"}
+              </label>
               <div style={styles.inputWrapper}>
-                <Phone size={18} color="var(--primary)" style={styles.inputIcon} />
+                <Phone
+                  size={18}
+                  color="var(--primary)"
+                  style={styles.inputIcon}
+                />
                 <input
                   type="tel"
                   placeholder={t("login.phonePlaceholder") || "07X XXXXXXX"}
@@ -145,9 +179,15 @@ export default function Login({ onLoginSuccess, user }) {
             </div>
 
             <div style={styles.inputGroup}>
-              <label style={styles.label}>{t("login.password") || "Password"}</label>
+              <label style={styles.label}>
+                {t("login.password") || "Password"}
+              </label>
               <div style={styles.inputWrapper}>
-                <Lock size={18} color="var(--primary)" style={styles.inputIcon} />
+                <Lock
+                  size={18}
+                  color="var(--primary)"
+                  style={styles.inputIcon}
+                />
                 <input
                   type="password"
                   placeholder="••••••••"
@@ -166,7 +206,9 @@ export default function Login({ onLoginSuccess, user }) {
             </div>
 
             <button type="submit" disabled={loading} style={styles.loginBtn}>
-              {loading ? (t("login.loggingIn") || "Logging in...") : (t("login.button") || "Log In")}
+              {loading
+                ? t("login.loggingIn") || "Logging in..."
+                : t("login.button") || "Log In"}
             </button>
           </form>
 
@@ -230,7 +272,6 @@ const styles = {
     width: "100%",
     maxWidth: "400px",
     objectFit: "contain",
-    filter: "drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.45)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08))",
   },
 
   card: {
@@ -341,7 +382,7 @@ const styles = {
     width: "100%",
     padding: "12px",
     backgroundColor: "var(--primary)",
-    color: "var(--text-main)",
+    color: "var(--text-inverse)",
     border: "1px solid var(--border-focus)",
     borderRadius: "12px",
     fontSize: "15px",
